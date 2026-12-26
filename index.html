@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sangam Milk Shop Accounts</title>
+<style>
+:root{--blue:#1456a0;--blue2:#eaf3ff;--ink:#172334;--muted:#65758b;--line:#dce5ef;--bg:#f4f7fb;--white:#fff;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Telugu",sans-serif}
+header{background:linear-gradient(120deg,#104b91,#2479c8);color:white;padding:20px 16px}
+header h1{font-size:22px;margin:0 0 5px}header p{margin:0;font-size:13px;opacity:.9}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;border:0;background:#edf3fa;color:#24415f;padding:10px 13px;border-radius:9px;font-weight:700}
+nav button.active{background:var(--blue);color:white}
+main{max-width:1050px;margin:auto;padding:16px}
+.page{display:none}.page.active{display:block}
+h2{font-size:20px;margin:4px 0 14px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:14px;box-shadow:0 2px 8px #17365d0a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:700;color:#42546a;margin:0 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd7e4;border-radius:9px;font-size:16px;background:white;color:var(--ink)}
+button.primary,.primary{background:var(--blue);color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:700;font-size:15px}
+button.secondary{background:#eaf1f8;color:#24415f;border:0;border-radius:9px;padding:10px 13px;font-weight:700}
+button.danger{background:#fff0ef;color:var(--red);border:0;border-radius:8px;padding:8px 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.suggest-wrap{position:relative}.suggestions{position:absolute;top:100%;left:0;right:0;background:white;border:1px solid var(--line);border-radius:9px;z-index:4;box-shadow:0 8px 20px #17365d20;max-height:220px;overflow:auto}
+.suggestions button{display:block;width:100%;text-align:left;background:white;border:0;padding:12px;border-bottom:1px solid #edf1f5}
+.suggestions button:active{background:var(--blue2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f0f5fa;color:#40546c}
+.table-wrap{overflow:auto}.muted{color:var(--muted);font-size:13px}.total-row{font-weight:700;background:#f4f8fc}.stat{background:#f0f6ff;border-radius:11px;padding:13px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:20px;margin-top:5px}
+.empty{padding:18px;text-align:center;color:var(--muted)}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-tile{padding:20px 12px;border-radius:13px;background:var(--blue2);color:#164c88;font-weight:700;text-align:center;border:1px solid #d6e7fb}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:520px){main{padding:11px}.card{padding:12px}.home-grid{grid-template-columns:1fr 1fr}th,td{padding:8px 6px}}
+@media print{header,nav,.no-print,footer{display:none!important}body{background:white}.page{display:none!important}.page.active{display:block!important}.card{box-shadow:none;border:0;padding:0}main{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sangam Milk</h1>
+  <p>Shop Accounts · Offline App</p>
+</header>
+<nav class="no-print">
+  <button class="active" data-page="home">Home</button>
+  <button data-page="daily">Daily Entry</button>
+  <button data-page="items">Items</button>
+  <button data-page="payments">Payments</button>
+  <button data-page="dailyReport">Daily Report</button>
+  <button data-page="monthly">Monthly Report</button>
+  <button data-page="backup">Backup</button>
+</nav>
+<main>
+<section id="home" class="page active">
+  <h2>Home</h2>
+  <div class="card">
+    <p><b>Welcome to Sangam Milk Shop Accounts</b></p>
+    <p class="muted">మీ రోజువారీ కొనుగోళ్లు, ఐటమ్ రేట్లు, చెల్లింపులు ఇక్కడ నమోదు చేయండి.</p>
+    <div class="home-grid">
+      <div class="home-tile" onclick="showPage('daily')">Daily Entry</div>
+      <div class="home-tile" onclick="showPage('items')">Items</div>
+      <div class="home-tile" onclick="showPage('payments')">Payments</div>
+      <div class="home-tile" onclick="showPage('monthly')">Monthly Report</div>
+    </div>
+  </div>
+  <p class="muted">గమనిక: ఇది మొదటి HTML వెర్షన్. డేటా ఈ ఫోన్‌లోని బ్రౌజర్‌లో సేవ్ అవుతుంది.</p>
+</section>
+
+<section id="daily" class="page">
+  <h2>Daily Entry</h2>
+  <div class="card">
+    <div class="grid">
+      <div><label for="entryDate">Entry Date</label><input type="date" id="entryDate"></div>
+      <div><label for="itemSearch">Item Name</label><div class="suggest-wrap"><input id="itemSearch" placeholder="Item name టైప్ చేయండి" autocomplete="off"><div id="suggestions" class="suggestions" hidden></div></div></div>
+      <div><label for="qty">Quantity</label><input id="qty" type="number" min="0" step="any" placeholder="Quantity"></div>
+    </div>
+    <div class="muted" id="rateHint" style="margin-top:8px">ఐటమ్ ఎంచుకుంటే ఆ తేదీకి వర్తించే రేట్ కనిపిస్తుంది.</div>
+    <div class="actions"><button class="primary" id="addEntry">Add Item</button><button class="secondary" id="clearEntry">Clear</button></div>
+  </div>
+  <div class="card">
+    <h3 id="entryHeading">Selected Date Items</h3>
+    <div class="table-wrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th><th class="no-print">Action</th></tr></thead><tbody id="entryRows"></tbody></table></div>
+    <div class="grid" style="margin-top:12px">
+      <div class="stat"><small>Total Amount</small><strong id="dayTotal">₹0.00</strong></div>
+      <div class="stat"><small>Paid Amount</small><strong id="dayPaid">₹0.00</strong></div>
+      <div class="stat"><small>Remaining (Dealer Balance)</small><strong id="dayRemaining">₹0.00</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="items" class="page">
+  <h2>Items & Rate History</h2>
+  <div class="card">
+    <div class="grid">
+      <div><label>Item Name</label><input id="newItemName" placeholder="ఉదా: Toned Milk"></div>
+      <div><label>Agent Cost / Rate (₹)</label><input id="newItemRate" type="number" min="0" step="0.01" placeholder="Rate"></div>
+      <div><label>Rate Effective From</label><input id="newItemDate" type="date"></div>
+    </div>
+    <div class="actions"><button class="primary" id="saveItem">Save Item / Add Rate</button></div>
+    <p class="muted">ఒకే ఐటమ్‌కు కొత్త రేట్ జోడిస్తే, ఆ తేదీ నుంచి కొత్త రేట్ వర్తిస్తుంది. పాత తేదీల రేట్లు అలాగే ఉంటాయి.</p>
+  </div>
+  <div class="card">
+    <div class="actions no-print"><label style="margin:0">PDF rate list (తదుపరి వెర్షన్‌లో PDF ఆటో-రీడ్ జోడిస్తాం)</label><input type="file" id="pdfUpload" accept="application/pdf"></div>
+    <p class="muted" id="pdfStatus">PDF ఎంచుకోవచ్చు; ఈ ప్రారంభ HTML వెర్షన్ PDFలోని రేట్లను ఇంకా ఆటోమేటిక్‌గా చదవదు. ప్రస్తుతం పై ఫారమ్‌లో రేట్లు నమోదు చేయండి.</p>
+  </div>
+  <div class="card"><div class="table-wrap"><table><thead><tr><th>Item Name</th><th>Current Rate</th><th>Rate Effective From</th><th>Rate History</th></tr></thead><tbody id="itemRows"></tbody></table></div></div>
+</section>
+
+<section id="payments" class="page">
+  <h2>Payments to Dealer</h2>
+  <div class="card">
+    <div class="grid">
+      <div><label>Payment Date</label><input type="date" id="paymentDate"></div>
+      <div><label>Paid Amount (₹)</label><input id="paymentAmount" type="number" min="0" step="0.01" placeholder="Amount"></div>
+      <div><label>Note (optional)</label><input id="paymentNote" placeholder="ఉదా: Cash / UPI"></div>
+    </div>
+    <div class="actions"><button class="primary" id="addPayment">Save Payment</button></div>
+  </div>
+  <div class="card"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Paid Amount</th><th>Note</th><th class="no-print">Action</th></tr></thead><tbody id="paymentRows"></tbody></table></div></div>
+</section>
+
+<section id="dailyReport" class="page">
+  <h2>Daily Report</h2>
+  <div class="card">
+    <div class="grid"><div><label>Select Date</label><input type="date" id="reportDate"></div></div>
+    <div id="dailyReportContent"></div>
+    <div class="actions no-print"><button class="primary" onclick="window.print()">Print / Save PDF</button></div>
+  </div>
+</section>
+
+<section id="monthly" class="page">
+  <h2>Monthly Report</h2>
+  <div class="card">
+    <div class="grid"><div><label>Select Month</label><input type="month" id="reportMonth"></div></div>
+    <div id="monthlyReportContent"></div>
+    <div class="actions no-print"><button class="primary" onclick="window.print()">Print / Save PDF</button></div>
+  </div>
+</section>
+
+<section id="backup" class="page">
+  <h2>Backup & Restore</h2>
+  <div class="card">
+    <p>ఫోన్ మార్చే ముందు లేదా బ్రౌజర్ డేటా పోయే అవకాశం ఉన్నప్పుడు Backup తీసుకోండి.</p>
+    <div class="actions"><button class="primary" id="exportBackup">Download Backup</button><label class="secondary" style="display:inline-block;cursor:pointer">Restore Backup <input type="file" id="restoreFile" accept="application/json" style="display:none"></label></div>
+    <p class="muted">ఈ HTML ఫైల్ ఒక్కటే డేటా బ్యాకప్ కాదు. Backup JSON ఫైల్‌ను భద్రంగా ఉంచండి.</p>
+  </div>
+</section>
+</main>
+<footer>Sangam Milk Shop Accounts · Offline-first HTML prototype</footer>
+
+<script>
+const KEY='sangamMilkAccounts_v1';
+let db={items:[],entries:{},payments:[]};
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x)db={...db,...x}}catch(e){alert('Saved data could not be read. Please restore a backup if available.')} }
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function money(n){return '₹'+(Number(n)||0).toFixed(2)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='items')renderItems();if(id==='daily')renderEntries();if(id==='payments')renderPayments();if(id==='dailyReport')renderDailyReport();if(id==='monthly')renderMonthly()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function getRate(item,date){const rates=[...(item.rates||[])].filter(r=>r.from<=date).sort((a,b)=>a.from.localeCompare(b.from));return rates.length?Number(rates[rates.length-1].rate):0}
+function findItem(name){return db.items.find(i=>i.name.toLowerCase()===name.toLowerCase())}
+function dateEntries(date){return db.entries[date]||[]}
+function totalForDate(date){return dateEntries(date).reduce((s,e)=>s+e.qty*e.rate,0)}
+function paidForDate(date){return db.payments.filter(p=>p.date===date).reduce((s,p)=>s+p.amount,0)}
+function totalPaidThrough(date){return db.payments.filter(p=>p.date<=date).reduce((s,p)=>s+p.amount,0)}
+function totalSpentThrough(date){return Object.keys(db.entries).filter(d=>d<=date).reduce((s,d)=>s+totalForDate(d),0)}
+function renderEntries(){
+ const date=$('entryDate').value; $('entryHeading').textContent='Items for '+date;
+ const rows=dateEntries(date);$('entryRows').innerHTML=rows.length?rows.map((e,i)=>`<tr><td>${esc(e.name)}</td><td>${e.qty}</td><td>${money(e.rate)}</td><td>${money(e.qty*e.rate)}</td><td class="no-print"><button class="secondary" onclick="editEntry('${date}',${i})">Edit</button> <button class="danger" onclick="deleteEntry('${date}',${i})">Delete</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">ఈ తేదీకి ఎంట్రీలు లేవు.</td></tr>';
+ const total=totalForDate(date),paid=paidForDate(date);$('dayTotal').textContent=money(total);$('dayPaid').textContent=money(paid);$('dayRemaining').textContent=money(total-paid);
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let selectedItem=null,editingIndex=null;
+$('itemSearch').addEventListener('input',()=>{
+ const q=$('itemSearch').value.trim().toLowerCase(),box=$('suggestions');selectedItem=null;
+ if(!q){box.hidden=true;$('rateHint').textContent='ఐటమ్ ఎంచుకుంటే ఆ తేదీకి వర్తించే రేట్ కనిపిస్తుంది.';return}
+ const matches=db.items.filter(i=>i.name.toLowerCase().includes(q)).slice(0,12);
+ box.innerHTML=matches.map(i=>`<button type="button" data-name="${esc(i.name)}">${esc(i.name)}</button>`).join('')||'<div class="empty">Matching item లేదు. ముందుగా Itemsలో చేర్చండి.</div>';box.hidden=false;
+ box.querySelectorAll('button[data-name]').forEach(b=>b.onclick=()=>selectItem(b.dataset.name));
+});
+function selectItem(name){selectedItem=findItem(name);$('itemSearch').value=name;$('suggestions').hidden=true;const rate=selectedItem?getRate(selectedItem,$('entryDate').value):0;$('rateHint').textContent=selectedItem?`ఈ తేదీకి వర్తించే రేట్: ${money(rate)}`:'Item not found';}
+$('entryDate').addEventListener('change',()=>{renderEntries();if(selectedItem)selectItem(selectedItem.name)});
+$('addEntry').onclick=()=>{
+ const date=$('entryDate').value,name=$('itemSearch').value.trim(),qty=Number($('qty').value),item=findItem(name);
+ if(!date||!item||!(qty>0)){alert('Date, Items listలో ఉన్న Item Name, Quantity నమోదు చేయండి.');return}
+ const rate=getRate(item,date);if(rate<=0){alert('ఈ తేదీకి ఈ ఐటమ్ రేట్ నమోదు చేయలేదు. Itemsలో rate జోడించండి.');return}
+ const arr=db.entries[date]||(db.entries[date]=[]);
+ if(editingIndex!==null){arr[editingIndex]={name:item.name,qty,rate};editingIndex=null;$('addEntry').textContent='Add Item'}
+ else arr.push({name:item.name,qty,rate});
+ save();$('itemSearch').value='';$('qty').value='';$('rateHint').textContent='ఐటమ్ ఎంచుకుంటే ఆ తేదీకి వర్తించే రేట్ కనిపిస్తుంది.';selectedItem=null;renderEntries();
+};
+$('clearEntry').onclick=()=>{editingIndex=null;$('addEntry').textContent='Add Item';$('itemSearch').value='';$('qty').value='';$('rateHint').textContent=''};
+window.editEntry=(date,i)=>{const e=db.entries[date][i];$('entryDate').value=date;$('itemSearch').value=e.name;$('qty').value=e.qty;editingIndex=i;$('addEntry').textContent='Update Item';selectItem(e.name);window.scrollTo({top:0,behavior:'smooth'})};
+window.deleteEntry=(date,i)=>{if(confirm('ఈ item entry తొలగించాలా?')){db.entries[date].splice(i,1);if(!db.entries[date].length)delete db.entries[date];save();renderEntries()}};
+
+$('saveItem').onclick=()=>{
+ const name=$('newItemName').value.trim(),rate=Number($('newItemRate').value),from=$('newItemDate').value;
+ if(!name||!(rate>0)||!from){alert('Item name, rate, effective date నమోదు చేయండి.');return}
+ let item=findItem(name);if(!item){item={name,rates:[]};db.items.push(item)}
+ const existing=item.rates.findIndex(r=>r.from===from);if(existing>=0)item.rates[existing].rate=rate;else item.rates.push({from,rate});
+ item.rates.sort((a,b)=>a.from.localeCompare(b.from));save();$('newItemName').value='';$('newItemRate').value='';renderItems();alert('Item / rate saved.');
+};
+function renderItems(){
+ $('itemRows').innerHTML=db.items.length?db.items.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(i=>{const latest=[...i.rates].sort((a,b)=>b.from.localeCompare(a.from))[0];return `<tr><td>${esc(i.name)}</td><td>${latest?money(latest.rate):'—'}</td><td>${latest?latest.from:'—'}</td><td>${i.rates.slice().sort((a,b)=>a.from.localeCompare(b.from)).map(r=>`${r.from}: ${money(r.rate)}`).join('<br>')}</td></tr>`}).join(''):'<tr><td colspan="4" class="empty">ఇంకా Items జోడించలేదు.</td></tr>';
+}
+$('addPayment').onclick=()=>{const date=$('paymentDate').value,amount=Number($('paymentAmount').value),note=$('paymentNote').value.trim();if(!date||!(amount>0)){alert('Payment date మరియు amount నమోదు చేయండి.');return}db.payments.push({date,amount,note});save();$('paymentAmount').value='';$('paymentNote').value='';renderPayments()};
+function renderPayments(){$('paymentRows').innerHTML=db.payments.length?db.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).map((p,i)=>`<tr><td>${p.date}</td><td>${money(p.amount)}</td><td>${esc(p.note||'')}</td><td class="no-print"><button class="danger" onclick="deletePayment(${i})">Delete</button></td></tr>`).join(''):'<tr><td colspan="4" class="empty">Payments లేవు.</td></tr>'}
+window.deletePayment=i=>{if(confirm('ఈ payment తొలగించాలా?')){db.payments.splice(i,1);save();renderPayments()}};
+function renderDailyReport(){
+ const date=$('reportDate').value,rows=dateEntries(date),total=totalForDate(date),paid=paidForDate(date);
+ $('dailyReportContent').innerHTML=`<h3>${date} Purchase Details</h3><div class="table-wrap"><table><thead><tr><th>Item Name</th><th>Quantity</th><th>Rate</th><th>Amount</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${esc(e.name)}</td><td>${e.qty}</td><td>${money(e.rate)}</td><td>${money(e.qty*e.rate)}</td></tr>`).join('')||'<tr><td colspan="4">No entries</td></tr>'}<tr class="total-row"><td colspan="3">Total Amount</td><td>${money(total)}</td></tr><tr><td colspan="3">Paid Amount</td><td>${money(paid)}</td></tr><tr class="total-row"><td colspan="3">Remaining for this date</td><td>${money(total-paid)}</td></tr></tbody></table></div>`;
+}
+function renderMonthly(){
+ const month=$('reportMonth').value;if(!month){$('monthlyReportContent').innerHTML='';return}
+ const days=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).getDate();
+ const items=db.items.slice().sort((a,b)=>a.name.localeCompare(b.name));
+ let html=`<div class="table-wrap"><table><thead><tr><th>Item Name</th>${Array.from({length:days},(_,i)=>`<th>${i+1}</th>`).join('')}<th>Total Qty</th><th>Total Amount</th></tr></thead><tbody>`;
+ let monthTotal=0;
+ for(const item of items){let qsum=0,asum=0;const cells=Array.from({length:days},(_,i)=>{const date=`${month}-${String(i+1).padStart(2,'0')}`;const q=dateEntries(date).filter(e=>e.name===item.name).reduce((s,e)=>s+e.qty,0);const a=dateEntries(date).filter(e=>e.name===item.name).reduce((s,e)=>s+e.qty*e.rate,0);qsum+=q;asum+=a;return `<td>${q||'–'}</td>`}).join('');monthTotal+=asum;html+=`<tr><td>${esc(item.name)}</td>${cells}<td><b>${qsum}</b></td><td>${money(asum)}</td></tr>`}
+ const monthPaid=db.payments.filter(p=>p.date.startsWith(month)).reduce((s,p)=>s+p.amount,0);
+ html+=`<tr class="total-row"><td colspan="${days+2}">Total Amount</td><td>${money(monthTotal)}</td></tr><tr><td colspan="${days+2}">Paid Amount</td><td>${money(monthPaid)}</td></tr><tr class="total-row"><td colspan="${days+2}">Remaining</td><td>${money(monthTotal-monthPaid)}</td></tr></tbody></table></div><p class="muted">మొబైల్‌లో రోజువారీ కాలమ్స్ చూడటానికి పట్టికను పక్కకు స్క్రోల్ చేయండి.</p>`;
+ $('monthlyReportContent').innerHTML=html;
+}
+$('reportDate').addEventListener('change',renderDailyReport);$('reportMonth').addEventListener('change',renderMonthly);
+$('exportBackup').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sangam-milk-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)};
+$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data.items||!data.entries||!data.payments)throw Error();if(confirm('ప్రస్తుత డేటా స్థానంలో backup డేటా పెట్టాలా?')){db=data;save();alert('Backup restored.');location.reload()}}catch(err){alert('Invalid backup file')}};
+$('pdfUpload').onchange=e=>{const f=e.target.files[0];if(f)$('pdfStatus').textContent=`ఎంచుకున్న ఫైల్: ${f.name}. ఈ వెర్షన్‌లో PDF నుంచి రేట్లను ఆటోమేటిక్‌గా చదివే సదుపాయం ఇంకా కలపలేదు.`};
+load();
+$('entryDate').value=today();$('paymentDate').value=today();$('reportDate').value=today();$('newItemDate').value=today();$('reportMonth').value=today().slice(0,7);
+renderEntries();renderItems();renderPayments();renderDailyReport();renderMonthly();
+</script>
+</body>
+</html>
