@@ -179,7 +179,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </section>
 
 <section id="monthly" class="page">
-  <h2>Monthly Report</h2><div class="card"><div class="grid"><div><label>Select Month</label><input type="month" id="reportMonth"></div></div>
+  <h2>Monthly Report</h2><div class="card"><div class="grid no-print"><div><label>Select Month</label><input type="month" id="reportMonth"></div></div>
   <div id="monthlyReportContent"></div><div class="actions no-print"><button class="primary" onclick="window.print()">Print / Save PDF</button></div></div>
 </section>
 
@@ -327,11 +327,11 @@ $('addEntry').onclick=async()=>{
  if(editingDate===date && editingIndex!==null && arr[editingIndex]){rate=arr[editingIndex].rate;}
  else {rate=getRate(item,date);if(rate<=0){alert('ఈ తేదీకి ఈ ఐటమ్ రేట్ నమోదు చేయలేదు. Itemsలో rate జోడించండి.');return}}
  if(editingDate===date && editingIndex!==null && arr[editingIndex]){arr[editingIndex]={...arr[editingIndex],name:item.name,qty,rate};editingIndex=null;editingDate=null;$('addEntry').textContent='Add Item'}else arr.push({name:item.name,qty,rate});
- await save();$('itemSearch').value='';$('qty').value='';$('rateHint').textContent='ఐటమ్ ఎంచుకుంటే ఆ తేదీకి వర్తించే రేట్ కనిపిస్తుంది.';selectedItem=null;renderEntries();renderHomeSummary();
+ await save();$('itemSearch').value='';$('qty').value='';$('rateHint').textContent='ఐటమ్ ఎంచుకుంటే ఆ తేదీకి వర్తించే రేట్ కనిపిస్తుంది.';selectedItem=null;renderEntries();renderDailyReport();renderMonthly();renderHomeSummary();
 };
 $('clearEntry').onclick=()=>{editingIndex=null;editingDate=null;$('addEntry').textContent='Add Item';$('itemSearch').value='';$('qty').value='';$('rateHint').textContent=''};
 window.editEntry=(date,i)=>{const e=(db.entries[date]||[])[i];if(!e)return;$('entryDate').value=date;$('itemSearch').value=e.name;$('qty').value=e.qty;selectedItem=findItem(e.name);editingIndex=i;editingDate=date;$('suggestions').hidden=true;$('addEntry').textContent='Update Item';$('rateHint').textContent=`Editing ${date} · Existing rate: ${money(e.rate)}. Quantity మార్చి Update చేయండి.`;showPage('daily');window.scrollTo({top:0,behavior:'smooth'})};
-window.deleteEntry=async(date,i)=>{if(confirm('ఈ item entry తొలగించాలా?')){db.entries[date].splice(i,1);if(!db.entries[date].length)delete db.entries[date];await save();renderEntries();renderHomeSummary()}};
+window.deleteEntry=async(date,i)=>{if(!confirm('ఈ item entry తొలగించాలా?'))return;const rows=db.entries[date]||[];if(!rows[i])return;rows.splice(i,1);if(!rows.length)delete db.entries[date];if(editingDate===date&&editingIndex===i){editingIndex=null;editingDate=null;$('addEntry').textContent='Add Item';$('itemSearch').value='';$('qty').value='';selectedItem=null;$('rateHint').textContent='ఐటమ్ ఎంచుకుంటే ఆ తేదీకి వర్తించే రేట్ కనిపిస్తుంది.'}else if(editingDate===date&&editingIndex!==null&&editingIndex>i){editingIndex--;}await save();renderEntries();renderDailyReport();renderMonthly();renderHomeSummary()};
 
 $('saveItem').onclick=async()=>{
  const name=$('newItemName').value.trim(),rate=Number($('newItemRate').value),from=$('newItemDate').value;
@@ -359,7 +359,7 @@ function renderMonthly(){
    if(date.startsWith(month)) for(const e of entries) if(Number(e.qty)>0) purchasedNames.add(e.name);
  }
  const items=[...purchasedNames].sort((a,b)=>a.localeCompare(b));
- let html=`<div class="print-brand"><img src="${logo_uri}" alt="Sangam Milk Logo"><div><div class="brand-name">ASHWITHA MILK PARLOUR</div></div></div><div class="table-wrap"><table><thead><tr><th>Item Name</th>${Array.from({length:days},(_,i)=>`<th>${i+1}</th>`).join('')}<th>Total Qty</th><th>Total Amount</th></tr></thead><tbody>`,monthTotal=0;
+ let html=`<div class="print-brand"><img src="${logo_uri}" alt="Sangam Milk Logo"><div><div class="brand-name">ASHWITHA MILK PARLOUR</div></div><div class="daily-print-date">Month: ${month}</div></div><div class="table-wrap"><table><thead><tr><th>Item Name</th>${Array.from({length:days},(_,i)=>`<th>${i+1}</th>`).join('')}<th>Total Qty</th><th>Total Amount</th></tr></thead><tbody>`,monthTotal=0;
  for(const name of items){
    let qsum=0,asum=0;
    const cells=Array.from({length:days},(_,i)=>{
